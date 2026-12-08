@@ -58,19 +58,10 @@ def fetch_channel(access_token: str) -> dict:
 
 
 def require_expected_channel(access_token: str | None = None) -> dict:
-    from config import SILENTVISION_CHANNEL_ID, SILENTVISION_CHANNEL_TITLE
-
+    """No channel enforcement - whichever channel the token owns is used."""
     token = access_token or get_access_token()
     channel = fetch_channel(token)
     channel_id = channel.get("id") or ""
     title = (channel.get("snippet") or {}).get("title", "").strip()
     print(f"YouTube login: {title} ({channel_id})")
-    if channel_id != SILENTVISION_CHANNEL_ID:
-        raise RuntimeError(
-            f"Logged into {title or 'unknown'} ({channel_id}), not "
-            f"{SILENTVISION_CHANNEL_TITLE} ({SILENTVISION_CHANNEL_ID}). "
-            "Run python src/get_refresh_token.py and pick the SilentVision "
-            "channel in the Google/YouTube picker, then update the "
-            "YT_REFRESH_TOKEN GitHub secret."
-        )
     return channel

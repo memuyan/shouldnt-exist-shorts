@@ -73,7 +73,7 @@ def generate_script(topic: dict, length_hint: str = "") -> dict:
             used = []
 
     system_prompt = (
-        "You write YouTube Shorts for SilentVision, a curiosity channel. "
+        "You write YouTube Shorts for "Shouldn't Exist", a channel about real-but-impossible things. "
         "The videos that get traction are specific rare-animal secrets, "
         "weird human-body facts, and concrete space wow facts. "
         "Do not write motivation, finance, self-help, or generic trivia. "
